@@ -1,0 +1,12 @@
+Photo credits – all from Unsplash. Each photo page (checked 2026-11-26) says "Free to use under the Unsplash License".
+None are Unsplash+. Downloaded from images.unsplash.com/photo-<id>?w=1600&q=80&fm=jpg
+
+hero.jpg      https://unsplash.com/photos/JrC5BK-kWYE   Mustafa Sheikhmouss   Unsplash License (free)   moody workshop, black car on lift, hood open
+workshop.jpg  https://unsplash.com/photos/kEOhAXRX4zg   Mustafa Sheikhmouss   Unsplash License (free)   workshop interior with red hydraulic lifts
+s1.jpg        https://unsplash.com/photos/6m2p3WbfYyo   RN Studiox Official   Unsplash License (free)   diagnostic scanner on a steering wheel
+s2.jpg        https://unsplash.com/photos/u49lt6K02e0   Lex                   Unsplash License (free)   impact wrench on a car wheel
+s3.jpg        https://unsplash.com/photos/EpT-ZetoKm8   Erik Mclean           Unsplash License (free)   brake disc and caliper close-up
+s4.jpg        https://unsplash.com/photos/G6sI_6B_FFY   Clarity Coat          Unsplash License (free)   gloved hands peeling film off a blue body panel
+s5.jpg        https://unsplash.com/photos/V37iTrYZz2E   Tim Mossholder        Unsplash License (free)   pouring motor oil into an engine
+s6.jpg        https://unsplash.com/photos/E4Oz0TZUDe8   Wesley Tingey         Unsplash License (free)   car battery with wires connected
+s7.jpg        https://unsplash.com/photos/Fd6osyVbtG4   Christian Buehner     Unsplash License (free)   greasy hands with a wrench on an engine
