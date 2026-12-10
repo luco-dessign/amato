@@ -167,6 +167,7 @@
     pinned = want;
     if (!rail) return;
     rail.style.transform = "";
+    cur = -1;
     if (want) {
       dist = Math.max(0, rail.scrollWidth - window.innerWidth);
       svc.style.setProperty("--pin-h", (pin.offsetHeight + dist) + "px");
@@ -184,12 +185,31 @@
     var max = rail.scrollWidth - rail.clientWidth;
     return max > 0 ? rail.scrollLeft / max : 0;
   }
+  /* Eased rail: the visible position glides toward the scroll target
+     (frame-rate independent exponential smoothing), so wheel steps and
+     trackpad flicks turn into one soft, continuous horizontal motion. */
+  var cur = -1, tgt = 0, raf = 0, last = 0, lastIdx = -1;
+  function drawRail(p) {
+    if (pinned) rail.style.transform = "translate3d(" + (-p * dist).toFixed(2) + "px,0,0)";
+    if (sp) sp.style.transform = "scaleX(" + p.toFixed(4) + ")";
+    if (sc) {
+      var i = Math.min(cards.length, Math.round(p * (cards.length - 1)) + 1);
+      if (i !== lastIdx) { lastIdx = i; sc.textContent = pad(i); }
+    }
+  }
+  function tick(now) {
+    var dt = last ? Math.min(64, now - last) : 16; last = now;
+    cur += (tgt - cur) * (1 - Math.exp(-dt / 140));
+    if (Math.abs(tgt - cur) * Math.max(dist, 1) < 0.25) { cur = tgt; raf = 0; last = 0; drawRail(cur); return; }
+    drawRail(cur);
+    raf = requestAnimationFrame(tick);
+  }
   function paintRail() {
     if (!rail) return;
-    var p = railProgress();
-    if (pinned) rail.style.transform = "translate3d(" + (-p * dist) + "px,0,0)";
-    if (sp) sp.style.width = (p * 100) + "%";
-    if (sc) { var i = Math.min(cards.length, Math.round(p * (cards.length - 1)) + 1); sc.textContent = pad(i); }
+    tgt = railProgress();
+    // Native swipe (mobile) and reduced motion: follow directly, no easing.
+    if (!pinned || reduce || cur < 0) { cur = tgt; drawRail(cur); return; }
+    if (!raf) raf = requestAnimationFrame(tick);
   }
   if (rail) {
     rail.addEventListener("scroll", paintRail, { passive: true });

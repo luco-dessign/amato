@@ -164,9 +164,9 @@ h1,h2,h3{font-family:var(--display);font-weight:300;letter-spacing:-.01em;line-h
 .svc-head .sh{margin-bottom:0}
 .svc-count{color:var(--on-ink-2)}
 .svc-count b{color:var(--on-ink);font-weight:400}
-.rail{display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;padding:2.5rem var(--gr) 1.5rem var(--gl);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail{display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--gl) var(--gr);scroll-behavior:smooth;overscroll-behavior-x:contain;touch-action:pan-x pan-y;padding:2.5rem var(--gr) 1.5rem var(--gl);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .rail::-webkit-scrollbar{display:none}
-.card{flex:none;width:min(78vw,380px);scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr;background:var(--ink-2);border:1px solid var(--line-ink);text-decoration:none;color:inherit;transition:border-color .4s}
+.card{flex:none;width:min(78vw,380px);scroll-snap-align:start;scroll-snap-stop:normal;display:grid;grid-template-rows:auto 1fr;background:var(--ink-2);border:1px solid var(--line-ink);text-decoration:none;color:inherit;transition:border-color .4s}
 .card .ph{aspect-ratio:4/3}
 .card-b{padding:1.3rem 1.3rem 1.5rem;display:grid;gap:.6rem;align-content:start}
 .card h3{font-size:1.65rem;font-weight:400}
@@ -180,11 +180,11 @@ h1,h2,h3{font-family:var(--display);font-weight:300;letter-spacing:-.01em;line-h
 .rail-ctl button{width:48px;height:48px;border:1px solid var(--line-ink);background:none;color:var(--on-ink);font:300 1.2rem/1 var(--display);cursor:pointer;transition:background .25s,border-color .25s}
 .rail-ctl button:hover{border-color:var(--red);background:var(--red)}
 .svc-prog{height:1px;background:var(--line-ink);margin-inline:var(--gl) var(--gr)}
-.svc-prog i{display:block;height:100%;width:0;background:var(--red)}
+.svc-prog i{display:block;height:100%;width:100%;background:var(--red);transform:scaleX(0);transform-origin:0 50%;will-change:transform}
 /* JS-enabled desktop: pinned and driven by vertical scroll */
 .pin-on .svc{height:var(--pin-h,300vh)}
 .pin-on .svc-pin{position:sticky;top:calc(68px + env(safe-area-inset-top,0px));height:calc(100vh - 68px - env(safe-area-inset-top,0px));display:flex;flex-direction:column;justify-content:center;overflow:hidden;padding-block:2rem}
-.pin-on .rail{overflow:visible;scroll-snap-type:none;will-change:transform}
+.pin-on .rail{overflow:visible;scroll-snap-type:none;will-change:transform;backface-visibility:hidden;transform:translateZ(0)}
 .pin-on .rail-ctl{display:none}
 
 /* Garantie band */
@@ -284,7 +284,7 @@ form.rq{background:var(--ink-2);border:1px solid var(--line-ink);padding:clamp(1
 .rv.wait{opacity:0;transform:translateY(28px)}
 
 @media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
+  html,.rail{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
   .mq-t{animation:none}
   .rv.wait{opacity:1;transform:none}
